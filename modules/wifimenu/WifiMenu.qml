@@ -26,80 +26,100 @@ SlideMenu {
 		id: menu
 		anchors.horizontalCenter: parent.horizontalCenter
 		Text {
+			Layout.leftMargin: Appearance.fontSize / 2
+			Layout.topMargin: Appearance.topMargin
 			text: "Wi-fi networks:"
 			color: Colors.white
 			font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: true }
 		}
+
 		Repeater {
 			model: wifiDevice.networks.values
 			required property Network modelData
 
 			Rectangle {
 				id: wifiEntryHighlight
-				anchors.fill: wifiEntry
-				color: Colors.muted
+				width: 300
+				height: wifiEntry.height
+				radius: Appearance.radius
+				color: Colors.transparent
 
 				MouseArea {
 					anchors.fill: parent
 					hoverEnabled: true
-					onEntered: entryHighlight.color = Colors.muted
-					onExited: entryHighlight.color = Colors.transparent
-				}
-			}
-
-			RowLayout {
-				id: wifiEntry
-				spacing: Appearance.fontSize
-				Text {
-					function getWifiIcon(signalStrength: real): string {
-						if (signalStrength <= 0.25)
-							return "󰤟"
-						else if (signalStrength <= 0.5)
-							return "󰤢"
-						else if (signalStrength <= 0.75)
-								return "󰤥"
-						return "󰤨"
-					}
-
-					Layout.fillWidth: true
-					text: getWifiIcon(modelData.signalStrength) + " " + modelData.name
-					color: Colors.white
-					font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
-					MouseArea {
-						anchors.fill: parent
-						onClicked: {
-							console.log(NetworkState.toString(modelData.state))
-							if (!modelData.connected)
-								modelData.connect()
-						}
+					onEntered: wifiEntryHighlight.color = Colors.muted
+					onExited: wifiEntryHighlight.color = Colors.transparent
+					onClicked: {
+						if (!modelData.connected)
+							modelData.connect()
 					}
 				}
-				Text {
-					text: modelData.connected ? "" : (NetworkState.toString(modelData.state) === "Connecting" ? "o" : " ")
-					color: Colors.white
-					font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
-					MouseArea {
-						anchors.fill: parent
-						onClicked: {
-							if (!modelData.connected)
-								modelData.connect()
+
+				RowLayout {
+					id: wifiEntry
+					anchors.left: parent.left
+					anchors.right: parent.right
+					spacing: Appearance.fontSize
+					Text {
+						Layout.alignment: Qt.AlignLeft
+						Layout.leftMargin: Appearance.fontSize
+						function getWifiIcon(signalStrength: real): string {
+							if (signalStrength <= 0.25)
+								return "󰤟"
+							else if (signalStrength <= 0.5)
+								return "󰤢"
+							else if (signalStrength <= 0.75)
+									return "󰤥"
+							return "󰤨"
 						}
+
+						text: getWifiIcon(modelData.signalStrength) + " " + modelData.name
+						color: Colors.white
+						font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
+					}
+
+					Item {
+						Layout.alignment: Qt.AlignLeft
+						Layout.fillWidth: true
+					}
+
+					Text {
+						Layout.alignment: Qt.AlignRight
+						Layout.rightMargin: Appearance.fontSize
+						text: modelData.connected ? "" : (NetworkState.toString(modelData.state) === "Connecting" ? "o" : " ")
+						color: Colors.white
+						font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
 					}
 				}
 			}
 		}
-
-		Text {
-			text: "Disconnect"
-			color: Colors.white
-			font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
+	
+		Rectangle {
+			id: disconnectButtonHighlight
+			Layout.bottomMargin: Appearance.topMargin
+			width: 300
+			height: disconnectButton.height
+			radius: Appearance.radius
+			color: Colors.transparent
 
 			MouseArea {
 				anchors.fill: parent
+				hoverEnabled: true
+				onEntered: disconnectButtonHighlight.color = Colors.muted
+				onExited: disconnectButtonHighlight.color = Colors.transparent
 				onClicked: {
 					if(wifiDevice.connected)
 						wifiDevice.disconnect()
 				}
+			}
+
+			Text {
+				anchors.left: parent.left
+				anchors.leftMargin: Appearance.fontSize / 2
+				id: disconnectButton
+				text: "Disconnect"
+				color: Colors.white
+				font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
 			}
 		}
 	}

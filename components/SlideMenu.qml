@@ -7,7 +7,7 @@ import qs.config
 PopupWindow {
 	id: root
 
-	implicitWidth: menu.width
+	implicitWidth: menu.width + Appearance.fontSize
 	implicitHeight: menu.height
 	color: Colors.transparent
 	visible: false
