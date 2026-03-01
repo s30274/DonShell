@@ -39,7 +39,7 @@ SlideMenu {
 
 			Rectangle {
 				id: wifiEntryHighlight
-				width: 300
+				width: 250
 				height: wifiEntry.height
 				radius: Appearance.radius
 				color: Colors.transparent
@@ -78,11 +78,6 @@ SlideMenu {
 						font { family: Appearance.fontFamily; pixelSize: Appearance.fontSize; bold: false }
 					}
 
-					Item {
-						Layout.alignment: Qt.AlignLeft
-						Layout.fillWidth: true
-					}
-
 					Text {
 						Layout.alignment: Qt.AlignRight
 						Layout.rightMargin: Appearance.fontSize
@@ -97,7 +92,7 @@ SlideMenu {
 		Rectangle {
 			id: disconnectButtonHighlight
 			Layout.bottomMargin: Appearance.topMargin
-			width: 300
+			width: 250
 			height: disconnectButton.height
 			radius: Appearance.radius
 			color: Colors.transparent
